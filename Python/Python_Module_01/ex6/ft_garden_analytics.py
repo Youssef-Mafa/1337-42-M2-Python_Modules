@@ -24,7 +24,7 @@ class Plant:
         self._name = name
         self._height = height if height >= 0 else 0.0
         self._age = age if age >= 0 else 0
-		self._stats = self.Stats()
+        self._stats = self.Stats()
 
     def get_name(self) -> str:
         return self._name
@@ -35,6 +35,9 @@ class Plant:
     def get_age(self) -> int:
         return self._age
 
+    def show_stats(self) -> None:
+        self._stats.show_stats()
+
     def show(self) -> None:
         self._stats.add_show()
         print(
@@ -42,11 +45,11 @@ class Plant:
         )
 
     def grow(self, growth: float) -> None:
-        self.add_grow
+        self._stats.add_grow()
         self._height += growth
 
     def age(self, days: int) -> None:
-        self.add_age
+        self._stats.add_age()
         self._age += days
 
     @staticmethod
@@ -101,8 +104,10 @@ class Tree(Plant):
     ) -> None:
         super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
+        self._n_shade = 0
 
     def produce_shade(self) -> None:
+        self._n_shade += 1
         print(f"[asking the {self.get_name()} to produce shade]")
         print(
             f"Tree {self.get_name()} now produces a shade of"
@@ -110,9 +115,18 @@ class Tree(Plant):
             f" {round(self.trunk_diameter, 1)}cm wide."
         )
 
+    def show_stats(self) -> None:
+        super().show_stats()
+        print(f" {self._n_shade} shade")
+
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter}cm")
+
+
+def display_stats(plant: Plant) -> None:
+    print(f"[statistics for {plant.get_name()}]")
+    plant.show_stats()
 
 
 def ft_garden_analytics() -> None:
@@ -124,15 +138,19 @@ def ft_garden_analytics() -> None:
     print("=== Flower")
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
+    display_stats(rose)
     print(f"[asking the {rose.get_name()} to grow and bloom]")
     rose.bloom()
     rose.grow(8.0)
     rose.show()
+    display_stats(rose)
     print()
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
+    display_stats(oak)
     oak.produce_shade()
+    display_stats(oak)
     print()
     print("=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow")
@@ -143,10 +161,12 @@ def ft_garden_analytics() -> None:
     sunflower.bloom()
     sunflower.set_seeds(42)
     sunflower.show()
+    display_stats(sunflower)
     print()
     print("=== Anonymous")
     unknown = Plant.create_anonymous()
     unknown.show()
+    display_stats(unknown)
 
 
 if __name__ == "__main__":
