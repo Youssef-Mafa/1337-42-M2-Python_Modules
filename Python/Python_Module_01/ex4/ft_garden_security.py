@@ -1,37 +1,37 @@
 class Plant:
-    def __init__(self, n: str, h: float, a: int) -> None:
-        self._n = n
-        self._h = 0.0
-        self._a = 0
-        self.set_height(h, False)
-        self.set_age(a, False)
+    def __init__(self, name: str, height: float, age: int) -> None:
+        self._name = name
+        self._height = 0.0
+        self._age = 0
+        self.set_height(height, False)
+        self.set_age(age, False)
 
     def get_height(self) -> float:
-        return self._h
+        return self._height
 
     def set_height(self, height: float, update: bool) -> None:
         if height >= 0:
-            self._h = height
+            self._height = height
             if update:
-                print(f"Height updated: {self._h}cm")
+                print(f"Height updated: {self._height}cm")
         else:
-            print(f"{self._n}: Error, height can't be negative")
+            print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
 
     def get_age(self) -> int:
-        return self._a
+        return self._age
 
     def set_age(self, age: int, update: bool) -> None:
         if age >= 0:
-            self._a = age
+            self._age = age
             if update:
-                print(f"Age updated: {self._a} days\n")
+                print(f"Age updated: {self._age} days\n")
         else:
-            print(f"{self._n}: Error, age can't be negative")
+            print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected\n")
 
     def get_name(self) -> str:
-        return self._n
+        return self._name
 
 
 def ft_garden_security() -> None:
